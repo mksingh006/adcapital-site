@@ -11,7 +11,7 @@
     "cta": "I'm interested",
     "fine": "Riskometer: Very High. Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Distributed by AD Capital, AMFI ARN-126536."
   },
-  "posters": [
+  "poster": [
     {
       "type": "mf",
       "title": "Your actual offer title",
@@ -20,7 +20,7 @@
       "cta": "I'm interested",
       "fine": "Add the required offer and risk disclosure."
     }
-      "poster2": [
+      "poster": [
     {
       "type": "mf",
       "title": "Your actual offer title",
