@@ -3,7 +3,6 @@
   "_example": {
     "type": "mf",
     "title": "Contact MK Singh",
-    "image": "posters/download.jpg",
     "ribbon": "Mutual Fund NFO",
     "sub": "An open-ended dynamic equity scheme investing across large, mid and small caps.",
     "facts": [["NFO opens", "15 Jan 2027"], ["NFO closes", "29 Jan 2027"], ["Min. lump sum", "₹5,000"], ["Min. SIP", "₹500/month"]],
