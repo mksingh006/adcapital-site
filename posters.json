@@ -4,26 +4,21 @@
     "type": "mf",
     "title": "Contact MK Singh",
     "image": "posters/download.jpg",
-    "ribbon": "Mutual Fund NFO",
-    "sub": "An open-ended dynamic equity scheme investing across large, mid and small caps.",
-    "facts": [["NFO opens", "15 Jan 2027"], ["NFO closes", "29 Jan 2027"], ["Min. lump sum", "₹5,000"], ["Min. SIP", "₹500/month"]],
     "closes": "2027-01-29",
-    "cta": "I'm interested",
-    "fine": "Riskometer: Very High. Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Distributed by AD Capital, AMFI ARN-126536."
+    "cta": "I'm interested"
   },
-  "poster": [
+  "posters": [
     {
       "type": "mf",
-      "title": "Your actual offer title",
+      "title": "Your actual first offer title",
       "image": "posters/download.jpg",
       "closes": "2027-01-29",
       "cta": "I'm interested",
       "fine": "Add the required offer and risk disclosure."
-    }
-      "poster": [
+    },
     {
       "type": "mf",
-      "title": "Your actual offer title",
+      "title": "Your actual second offer title",
       "image": "posters/download2.jpg",
       "closes": "2027-01-29",
       "cta": "I'm interested",
