@@ -20,5 +20,14 @@
       "cta": "I'm interested",
       "fine": "Add the required offer and risk disclosure."
     }
+      "poster2": [
+    {
+      "type": "mf",
+      "title": "Your actual offer title",
+      "image": "posters/download.jpg",
+      "closes": "2027-01-29",
+      "cta": "I'm interested",
+      "fine": "Add the required offer and risk disclosure."
+    }
   ]
 }
