@@ -306,7 +306,7 @@ details.q p{padding:0 20px 16px;margin:0;color:var(--mute)}
 .form input,.form select,.form textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:46px;width:100%}
 .form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .chk{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:10px!important;font-weight:500!important;font-size:13px!important;color:var(--mute)}
-.chk input{width:20px;min-height:20px;margin-top:2px;accent-color:var(--v)}
+.chk input{width:40px;height:40px;min-height:40px;flex:none;margin-top:2px;accent-color:var(--v)}
 .err{color:#c0262d;font-size:13px;min-height:1em}
 .info p{display:flex;gap:12px;align-items:flex-start}.info b{display:block}
 .ok{background:color-mix(in srgb,var(--ok) 14%,var(--card));border:1px solid var(--ok);border-radius:12px;padding:14px;font-weight:600}
@@ -496,9 +496,19 @@ function sendLead(title,rows){
  const mail=LEAD_EMAIL_ENDPOINT?fetch(LEAD_EMAIL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:title,_template:'table',...Object.fromEntries(rows)})})
   .then(r=>r.ok?r.json():{success:false}).then(j=>String(j.success)==='true').catch(()=>false):Promise.resolve(false);
  return{wa,mail}}
-function leadStatus(el,L){const s=document.createElement('div');s.style.cssText='font-weight:500;font-size:14px;margin-top:10px';
- s.innerHTML=`<span data-st>Sending your details to M K Singh…</span><br>WhatsApp has opened with your details. Please tap <b>Send</b> there too. Didn't open? <a href="${esc(L.wa)}" target="_blank" rel="noopener">Send on WhatsApp</a>`;el.append(s);
- L.mail.then(ok=>{s.querySelector('[data-st]').textContent=ok?'Your details have reached M K Singh by email.':'We could not send your details by email, so please send them on WhatsApp.'})}
+function leadStatus(el,L){
+ const s=document.createElement('div');
+ s.style.cssText='font-weight:500;font-size:14px;margin-top:10px';
+ s.setAttribute('role','status');
+ s.setAttribute('aria-live','polite');
+ s.innerHTML=`<span data-st>Email status: sending your details…</span><br>For an earlier response, send your details on WhatsApp to <a href="${esc(L.wa)}" target="_blank" rel="noopener">+91 92666 62692</a>. WhatsApp has opened with your details; please tap <b>Send</b>.`;
+ el.append(s);
+ L.mail.then(ok=>{
+  s.querySelector('[data-st]').textContent=ok
+   ?'Your details have been submitted and one of our representatives will contact you soon. If your details do not reach us because of a technical error, you can call or WhatsApp us directly on +91 92666 62692, or write to us at mksingh@adcapital.in.'
+   :'Email status: could not be sent. Please send your details on WhatsApp to +91 92666 62692 for an earlier response.'
+ })
+}
 
 /* details from the health-check pop-up fill the contact form */
 function prefillContact(d,topic){const f=$('#cform');if(f)['name','mobile','email','city'].forEach(k=>{if(d[k]&&f[k]&&!f[k].value.trim())f[k].value=d[k]});if(topic&&f)setTopic(topic);
@@ -594,7 +604,7 @@ function result(d){
  <h4>Indicative asset mix for this goal</h4><div class="mix"><div style="width:${P[1][0]}%;background:#7412C4">Equity ${P[1][0]}%</div><div style="width:${P[1][1]}%;background:#1B032B">Debt ${P[1][1]}%</div><div style="width:${P[1][2]}%;background:#F2A93B;color:#1B032B">Gold ${P[1][2]}%</div></div>
  <h4>What your savings could become</h4><p style="margin:0">Investing about <b>${inr(surplus)}/month</b> for ${yrs} years at an assumed ${P[2]}% a year could grow to roughly <b style="color:var(--vlt);font-size:20px">${short(fv)}</b>.</p>
  <h4>Things to fix first</h4><ul class="flags">${flags.map(f=>`<li style="border-left:4px solid ${f[1]}">${f[0]}</li>`).join('')}</ul>
- <p class="note">Thank you — M K Singh will call you on ${esc(d.mobile)} (${esc(d.time)}). This summary is indicative, based on your answers, and is not investment advice. Mutual Fund investments are subject to market risks.</p><div class="ok" id="qSent" style="font-size:14px">Your details are on their way.</div>
+ <p class="note">Thank you — M K Singh will call you on ${esc(d.mobile)} (${esc(d.time)}). For a faster response, please WhatsApp us at +91 92666 62692. This summary is indicative, based on your answers, and is not investment advice. Mutual Fund investments are subject to market risks.</p><div class="ok" id="qSent" style="font-size:14px">Your details are on their way.</div>
  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><a class="btn" href="#calculators" id="qCalc">Plan this goal in detail</a><button class="btn ghost" id="qDone">Close</button></div></div>`;
  leadStatus($('#qSent'),L);
  $('#qDone').addEventListener('click',close);$('#qCalc').addEventListener('click',()=>{close();cur=goal===0?'ret':'goal';$$('#tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.k===cur));drawInputs();calc()})}
