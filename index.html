@@ -496,9 +496,19 @@ function sendLead(title,rows){
  const mail=LEAD_EMAIL_ENDPOINT?fetch(LEAD_EMAIL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:title,_template:'table',...Object.fromEntries(rows)})})
   .then(r=>r.ok?r.json():{success:false}).then(j=>String(j.success)==='true').catch(()=>false):Promise.resolve(false);
  return{wa,mail}}
-function leadStatus(el,L){const s=document.createElement('div');s.style.cssText='font-weight:500;font-size:14px;margin-top:10px';
- s.innerHTML=`<span data-st>Sending your details to M K Singh…</span><br>WhatsApp has opened with your details. Please tap <b>Send</b> there too. Didn't open? <a href="${esc(L.wa)}" target="_blank" rel="noopener">Send on WhatsApp</a>`;el.append(s);
- L.mail.then(ok=>{s.querySelector('[data-st]').textContent=ok?'Your details have reached M K Singh by email.':'We could not send your details by email, so please send them on WhatsApp.'})}
+function leadStatus(el,L)function leadStatus(el,L){
+ const s=document.createElement('div');
+ s.style.cssText='font-weight:500;font-size:14px;margin-top:10px';
+ s.setAttribute('role','status');
+ s.setAttribute('aria-live','polite');
+ s.innerHTML=`<span data-st>Email status: sending your details…</span><br>For an earlier response, send your details on WhatsApp to <a href="${esc(L.wa)}" target="_blank" rel="noopener">+91 92666 62692</a>. WhatsApp has opened with your details; please tap <b>Send</b>.`;
+ el.append(s);
+ L.mail.then(ok=>{
+  s.querySelector('[data-st]').textContent=ok
+   ?'Your details have been submitted and one of our representatives will contact you soon. Due to technical errors, if the details are not received, you may contact us on +91 92666 62692 directly through call or WhatsApp. You can also write to us directly at mksingh@adcapital.in.'
+   :'Email status: could not be sent. Please send your details on WhatsApp to +91 92666 62692 for an earlier response.'
+ })
+}
 
 /* details from the health-check pop-up fill the contact form */
 function prefillContact(d,topic){const f=$('#cform');if(f)['name','mobile','email','city'].forEach(k=>{if(d[k]&&f[k]&&!f[k].value.trim())f[k].value=d[k]});if(topic&&f)setTopic(topic);
